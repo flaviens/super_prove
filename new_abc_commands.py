@@ -157,7 +157,7 @@ def drop_plain_outputs(aig_filename):
             symbols[i] = None
     symbols = [ line for line in symbols if line is not None ]
 
-    print('Warning: ignoring %d plain outputs because the file has bad-state properties'%O)
+    print('Warning: ignoring %d plain outputs because the file has bad-state properties'%O, file=sys.stderr)
 
     header[4] = b'0'
     with open(aig_filename, 'wb') as f:
